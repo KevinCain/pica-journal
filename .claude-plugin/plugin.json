@@ -1,7 +1,7 @@
 {
   "name": "pica-journal",
-  "version": "0.7.2",
-  "description": "Answer the pica journal: items a writer sends from pica with ☞ come to Claude, and Claude's replies appear under them.",
+  "version": "0.8.0",
+  "description": "Answer the pica journal: items a writer sends from pica with ☞ come to Claude, and Claude’s replies appear under them. Works with OpenAI Codex too.",
   "author": { "name": "Kevin Cain" },
   "homepage": "https://picaimprint.app/journal",
   "repository": "https://github.com/KevinCain/pica-journal",

@@ -3,6 +3,7 @@ description: Set up the pica journal here, in a writer's folder or a code projec
 ---
 
 Set up the pica journal for this session's folder or project. Do each step in order and report briefly.
+(This is for Claude Code. Under OpenAI Codex, the plugin's `codex-setup` skill does the same.)
 
 1. Find the journal: run `pica-journal where`. It prints `journal <folder>`, `project <folder>` and `state`.
    - `state ready`: pica has written there already. Go on.

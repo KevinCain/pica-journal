@@ -1,0 +1,19 @@
+{
+  "name": "pica-journal",
+  "version": "0.8.0",
+  "description": "Answer the pica journal from OpenAI Codex: items a writer sends from pica with ☞ come to the session, and its replies appear under them.",
+  "author": { "name": "Kevin Cain" },
+  "homepage": "https://picaimprint.app/journal",
+  "repository": "https://github.com/KevinCain/pica-journal",
+  "license": "MIT",
+  "keywords": ["pica", "journal", "writing"],
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "pica Journal",
+    "shortDescription": "Answer the items a writer sends from pica's journal, in your own folder.",
+    "developerName": "Kevin Cain",
+    "category": "Productivity",
+    "capabilities": ["Interactive", "Write"],
+    "websiteURL": "https://picaimprint.app/journal"
+  }
+}
