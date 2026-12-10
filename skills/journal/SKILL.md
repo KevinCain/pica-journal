@@ -156,8 +156,8 @@ code, never a copy of a log.
      file and the key's name, and that it should be rotated and read from the environment instead. Never the value;
      never open the file to look.
 3. **Plan.** Write a plan sheet (above): one step for each essay worth writing, at most 12, each named for its
-   idea, not its folder, with nested lines naming the thread, the leading commits, the documents and the transcript
-   sessions it will read. Then, outside that cap, a step for each kept sheet the project supports (below; skip
+   idea, not its folder, with nested lines naming the thread, the leading commits, the documents, the transcript
+   sessions and the code leads (below) it will read. Then, outside that cap, a step for each kept sheet the project supports (below; skip
    Infrastructure when nothing is deployed, Commercial when no document or commit bears on it); then a step for
    the index. Below the steps, a sentence names the threads left out and why. If the journal's memory folder
    (`pica-journal memory`) is not the one most sessions ran in, say so under the plan, as a choice for the writer
@@ -168,10 +168,18 @@ code, never a copy of a log.
    `pica-journal survey transcript <session> --files <the thread's files>`, never the files under ~/.claude
    or ~/.codex yourself; the writer's words outrank a summary, which is the agent's claim, and a memory is a claim too. Reply to
    the step with the link and `--ref` for the two or three places the essay turns on.
+   - **Read the leads.** The digest's "Leads for reading code" points at what only the code shows, and what
+     imports have missed: a list or shape declared alike in two files, prose written into code (legal text, help,
+     emails), and write paths that refuse or state a rule. Before writing an essay, open each lead in its thread and
+     check it: two copies of one list are a rule for "Rules kept by hand" (or a question, when one now comes from
+     the other); content in code is named where it lives and who changes it; a save's rule (who may write, what it
+     refuses, where the write lands, what reaches every tenant) goes in the essay as the rule it is, with
+     `path:line`. A lead that turns out to be nothing is dropped without comment.
 5. **Kept sheets,** one per step sent (below). Before replying to the last, account for the digest: every memory
    it lists and every document it ranks under a subject that bears on a kept sheet (pricing, pilots, go-to-market,
    decisions, operations, security) is either carried into a sheet or an essay step, with its evidence, or named in
-   a line under the plan saying why it was left out. A principle in a memory (how the writer wants results shown,
+   a line under the plan saying why it was left out. So is each lead the digest gives for a list in two places
+   or content written into code: a rule, a line in a sheet, or nothing after checking. A principle in a memory (how the writer wants results shown,
    what they hold the product's strength to be), a competitive analysis, and the outcome of an outreach are as much
    the project as its code, and are the easiest to drop.
 6. **Index,** last: one page, "The project as it stands", linking the kept sheets first, then each essay, and

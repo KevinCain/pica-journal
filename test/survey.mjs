@@ -51,6 +51,14 @@ w('prisma/migrations/20260101000000_init/migration.sql', 'CREATE TABLE a (id int
 execFileSync('git', ['-c', 'user.email=t@t', '-c', 'user.name=t', 'commit', '-qam', 'Edit the init migration after db push'], { cwd: dir, env: { ...process.env, ...day1 } });
 for (let i = 0; i < 5; i++) { w('lib/x.ts', lines(6 + i, 'x')); w('web/y.ts', lines(6 + i, 'y')); commit(`Change x and y together ${i}`); }
 w('src/env.ts', fs.readFileSync(path.join(dir, 'src/env.ts'), 'utf8') + '// scoped\n'); commit('Scope queries by tenantId; require webhook secret');
+// leads for reading code: one list kept in two files, content written into code, a save that refuses with a reason
+w('src/billing/packs.ts', 'export const CREDIT_PACKS = [\n  { credits: 100, price: 5 },\n  { credits: 500, price: 20 },\n  { credits: 2000, price: 60 },\n];\n');
+w('src/ui/add-credits-modal.tsx', 'const CREDIT_PACKS = [\n  { credits: 100, price: 5 },\n  { credits: 500, price: 20 },\n  { credits: 2000, price: 60 },\n];\nexport const Modal = () => null;\n');
+w('src/ui/other.tsx', 'const STATUS_LABELS = { a: 1 };\n'); w('src/ui/more.tsx', 'const STATUS_LABELS = { totally: "different", things: 2, here: 3, x: 4 };\n');
+w('src/components/legal/terms.tsx', 'export const Terms = () => (<div>' + Array.from({ length: 40 }, (_, i) => `<p>Clause ${i}: the service is provided as it is, and the operator may change these terms at any time with notice.</p>`).join('') + '</div>);\n');
+w('src/app/api/layout/save/route.ts', 'export async function POST(req) {\n  if (layout.creatorId !== user.id) return Response.json({ error: "Not your layout" }, { status: 403 });\n}\n');
+w('src/app/api/other/route.ts', 'export async function POST(req) {\n  return Response.json({ error: "Forbidden" }, { status: 403 });\n}\n');
+commit('Credits, terms and a layout save');
 const runAt = g('rev-parse', 'HEAD').trim();
 
 const run = (...a) => execFileSync('node', [path.resolve('lib/journal.mjs'), 'survey', ...a], { cwd: dir, encoding: 'utf8', env: { ...process.env, CLAUDE_PLUGIN_DATA: data, CLAUDE_PROJECT_DIR: dir, PICA_JOURNAL: '' } });
@@ -78,6 +86,11 @@ check('a test login by role, never its password', /prisma\/seed\.ts: 1 user by e
 check('a login and its password, in prose and in a script', /- docs\/setup\.md: line 3, a login and its password/.test(out) && /- scripts\/dev-demo\.sh: line 2, a login and its password/.test(out) && !/Fixture42x|quiet-river/.test(out));
 check('a committed secret, by file and name, at the top', /## Committed secrets[\s\S]*- opencode\.json: line \d+, a key in a config/.test(out) && out.indexOf('## Committed secrets') < out.indexOf('## Threads') && !/ab12CD34/.test(out));
 check('a pair that changes together', /lib\/x\.ts and web\/y\.ts: 6 commits together \(100%\)/.test(out));
+const leads = sec('Leads for reading code');
+check('a list kept in two files, alike', /CREDIT_PACKS \(a list or map, 100% alike\): src\/billing\/packs\.ts:1, src\/ui\/add-credits-modal\.tsx:1/.test(leads));
+check('a name in two files that is two things is not a lead', !/STATUS_LABELS/.test(leads));
+check('content written into code, content-named first', /- Prose written into code[\s\S]*src\/components\/legal\/terms\.tsx: about \d+K characters/.test(leads));
+check('a save that refuses, with its reason, before a bare Forbidden', /src\/app\/api\/layout\/save\/route\.ts:2: refuses, “Not your layout”/.test(leads) && leads.indexOf('layout/save') < (leads.indexOf('other/route') < 0 ? Infinity : leads.indexOf('other/route')));
 check('a security fix', /### Security[\s\S]*Scope queries by tenantId; require webhook secret/.test(out));
 check('a removal is a decision', /## Removals and reverts[\s\S]*Remove old\.ts, which nothing used: removed 120 lines/.test(out));
 check('the first run blames every file', /Blame: \d+ files blamed, 0 from the cache/.test(out));
